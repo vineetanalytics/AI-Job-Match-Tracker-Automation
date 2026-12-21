@@ -37,6 +37,26 @@ The workflow automatically searches Data Analyst jobs, evaluates job description
 
 ---
 
+## 📂 Project Structure
+
+## 📂 Project Structure
+
+```text
+AI-Job-Match-Tracker-Automation
+│
+├── README.md
+│
+├── screenshots
+│   ├── workflow-architecture.png
+│   ├── workflow-execution-success.png
+│   ├── google-sheets-job-tracker.png
+│   └── telegram-job-alert.png
+│
+└── workflow
+    └── AI-Job-Match-Tracker-Automation.json
+    
+---
+
 ## ⚙️ Workflow
 
 ```
