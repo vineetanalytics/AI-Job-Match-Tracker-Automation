@@ -132,3 +132,6 @@ This project helps job seekers:
 
 GitHub:  
 https://github.com/vineetanalytics
+
+LinkedIn:  
+https://www.linkedin.com/in/vineetshukla1206/
