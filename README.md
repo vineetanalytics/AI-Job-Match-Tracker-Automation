@@ -39,8 +39,6 @@ The workflow automatically searches Data Analyst jobs, evaluates job description
 
 ## 📂 Project Structure
 
-## 📂 Project Structure
-
 ```text
 AI-Job-Match-Tracker-Automation
 │
@@ -54,7 +52,8 @@ AI-Job-Match-Tracker-Automation
 │
 └── workflow
     └── AI-Job-Match-Tracker-Automation.json
-    
+```
+
 ---
 
 ## ⚙️ Workflow
