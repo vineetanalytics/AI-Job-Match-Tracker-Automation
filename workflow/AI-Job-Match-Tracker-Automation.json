@@ -1,0 +1,512 @@
+{
+  "name": "AI Job Finder & Career Matching Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search-v2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "Data Analyst jobs in India"
+            },
+            {
+              "name": "num_pages",
+              "value": "1"
+            },
+            {
+              "name": "country",
+              "value": "in"
+            },
+            {
+              "name": "location",
+              "value": "Chandigarh"
+            },
+            {
+              "name": "date_posted",
+              "value": "week"
+            },
+            {
+              "name": "work_from_home",
+              "value": "true"
+            },
+            {
+              "name": "employment_types",
+              "value": "FULLTIME,INTERN"
+            },
+            {
+              "name": "job_requirements",
+              "value": "no_experience,no_degree"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "jsearch.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        336,
+        64
+      ],
+      "id": "bfd50e82-5180-4f92-8f6b-0307c4818db0",
+      "name": "Job Search API - JSearch"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        128,
+        64
+      ],
+      "id": "d8a112b9-7c0f-48b6-8b77-c96df93d383c",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = items[0].json.data.jobs;\n\nreturn jobs.map(job => ({\n  json: {\n    job_title: job.job_title,\n    company: job.employer_name,\n    location: job.job_city || job.job_location || \"Not Available\",\n    description: job.job_description,\n    apply_link: job.job_apply_link\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        592,
+        64
+      ],
+      "id": "60c2ffff-573c-4f69-b038-aca7adb16935",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a professional career advisor.\n\nAnalyze this job opportunity for a Data Analyst candidate.\n\nCandidate Profile:\n- Skills: Excel, SQL, MySQL, Power BI, Python, Pandas, Data Visualization\n- Target Roles: Data Analyst, BI Analyst, MIS Analyst\n- Experience Level: Fresher\n\nAnalyze:\n\n1. Match Score (0-100)\n2. Why this job matches\n3. Missing skills\n4. Should apply? (Yes/No)\n5. Resume keywords to highlight\n\nJob Details:\n\n{{$json.description}}\n\n\nReturn ONLY valid JSON.\n\nFormat:\n\n{\n\"match_score\": 0,\n\"why_matches\": \"\",\n\"missing_skills\": \"\",\n\"should_apply\": \"\",\n\"resume_keywords\": \"\"\n}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a professional HR recruiter and career advisor.  Give practical, recruiter-style job analysis. Keep responses structured and concise."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        848,
+        -176
+      ],
+      "id": "dc994843-c2fe-49b4-84ed-c7a02df44066",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        256
+      ],
+      "id": "26612df0-c309-43e9-92c0-62ac7bf83c19",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const jsonText = item.json.text\n    .replace(/```json/g, '')\n    .replace(/```/g, '')\n    .trim();\n\n  const analysis = JSON.parse(jsonText);\n\n  return {\n    json: {\n      ...item.json,\n      ...analysis\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        -176
+      ],
+      "id": "c077f8aa-fe9f-4287-89d7-6f6b4ebd93c6",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "65b98204-5c19-4dc8-934b-388758318fba",
+              "leftValue": "={{ Number($json.match_score) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1728,
+        48
+      ],
+      "id": "4d05629c-2ac3-44d2-9fd3-09bed935a153",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "AI Job Search & Match Tracker",
+          "cachedResultUrl": "YOUR_GOOGLE_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Matched Jobs",
+          "cachedResultUrl": "YOUR_GOOGLE_SHEET_URL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now }}",
+            "Match Score": "={{ $json.match_score }}",
+            "Why Matches": "={{ $json.why_matches }}",
+            "Missing Skills": "={{ $json.missing_skills }}",
+            "Should Apply": "={{ $json.should_apply }}",
+            "Resume Keywords": "={{ $json.resume_keywords }}",
+            "Job Title": "={{ $json.job_title }}",
+            "Company": "={{ $json.company }}",
+            "Location": "={{ $json.location }}",
+            "Apply Link": "={{ $json.apply_link }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Match Score",
+              "displayName": "Match Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Why Matches",
+              "displayName": "Why Matches",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Missing Skills",
+              "displayName": "Missing Skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Should Apply",
+              "displayName": "Should Apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Apply Link",
+              "displayName": "Apply Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resume Keywords",
+              "displayName": "Resume Keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2032,
+        -32
+      ],
+      "id": "5374947f-cb31-4453-9982-e8fb6359651c",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1424,
+        48
+      ],
+      "id": "b65d07a3-fa81-4618-896d-e74d24d1e77b",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🚀 New Data Analyst Job Match\n\nJob:\n{{$json[\"Job Title\"]}}\n\nCompany:\n{{$json[\"Company\"]}}\n\nMatch Score:\n{{$json[\"Match Score\"]}}/100\n\nWhy Matches:\n{{$json[\"Why Matches\"]}}\n\nMissing Skills:\n{{$json[\"Missing Skills\"]}}\n\nApply:\n{{$json[\"Apply Link\"]}}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2288,
+        -48
+      ],
+      "id": "fd501ab0-707a-44a3-9131-8f3e8619165e",
+      "name": "Send a text message",
+      "webhookId": "85283758-9caf-48bf-889c-92be51a6194e",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "🚀 AI Job Match Tracker\n\nAutomatically searches Data Analyst jobs using JSearch API,\nanalyzes job fit with Google Gemini AI,\nfilters high-match opportunities (70+ score),\nsaves them to Google Sheets,\nand sends alerts via Telegram.\n\nTools:\n• n8n Automation\n• JSearch API\n• Google Gemini AI\n• Google Sheets\n• Telegram Bot",
+        "height": 272,
+        "width": 448
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        304
+      ],
+      "typeVersion": 1,
+      "id": "cddad293-8d01-4c87-97da-b168ecc8dc77",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Job Search API - JSearch": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Job Search API - JSearch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "02c2f711-a473-4450-a966-c4ae4fcf9c33",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cc0a3dbabbe998a0a0a93384d3fcdfd08cc1b61333eadcad835fd58830aa6817"
+  },
+  "nodeGroups": [],
+  "id": "7ADepNu0Z2tYJlqe",
+  "tags": []
+}
