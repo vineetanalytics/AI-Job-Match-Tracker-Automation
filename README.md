@@ -89,19 +89,19 @@ Tableau
 
 ### Workflow Architecture
 
-![Workflow Architecture](workflow-architecture.png)
+![Workflow Architecture](screenshots/workflow-architecture.png)
 
 ### Successful Execution
 
-![Workflow Execution](workflow-execution-success.png)
+![Workflow Execution](screenshots/workflow-execution-success.png)
 
 ### Google Sheets Job Tracker
 
-![Google Sheets Tracker](google-sheets-job-tracker.png)
+![Google Sheets Tracker](screenshots/google-sheets-job-tracker.png)
 
 ### Telegram Job Alert
 
-![Telegram Alert](telegram-job-alert.png)
+![Telegram Alert](screenshots/telegram-job-alert.png)
 
 ---
 
