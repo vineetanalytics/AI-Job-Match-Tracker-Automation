@@ -1,62 +1,47 @@
 # 🚀 AI Job Match Tracker Automation
 
-An AI-powered job search automation system built using **n8n** that automatically finds Data Analyst opportunities, analyzes job compatibility using **Google Gemini AI**, tracks high-quality matches in Google Sheets, and sends instant Telegram alerts.
+An AI-powered job search automation system built using **n8n Workflow Automation** and **Google Gemini AI** that automatically finds Data Analyst opportunities, evaluates job compatibility, tracks high-quality matches, and sends instant notifications.
 
 ---
 
-## 📌 About The Project
+# 📌 Project Overview
 
-Finding relevant jobs manually can take a lot of time. This automation creates a smart job discovery system that reduces manual searching and helps identify opportunities that match a candidate's skills and career goals.
+Finding relevant jobs manually can be time-consuming.
 
-The workflow automatically searches Data Analyst jobs, evaluates job descriptions with AI, generates a match score, highlights important skills, and stores shortlisted jobs for tracking.
+This automation creates an intelligent job discovery system that searches Data Analyst roles, analyzes job descriptions using AI, calculates compatibility scores, identifies skill gaps, and maintains a centralized job tracker.
+
+The workflow works like an AI career assistant that helps candidates discover better-matching opportunities faster.
 
 ---
 
-## ✨ Features
+# ✨ Features
 
 - Automated Data Analyst job search
-- AI-powered job compatibility analysis
+- AI-based job compatibility analysis
 - Match score generation (0-100)
-- High-match job filtering
-- Missing skills identification
+- Skill gap identification
 - Resume keyword suggestions
-- Automatic job tracking in Google Sheets
-- Telegram instant job notifications
-- Scheduled daily workflow execution
+- High-match job filtering
+- Google Sheets job tracking
+- Telegram job notifications
+- Scheduled workflow execution
 
 ---
 
-## 🛠️ Tech Stack
+# 🛠️ Tech Stack
 
-- **n8n** - Workflow Automation
-- **JSearch API** - Job Data Collection
-- **Google Gemini AI** - Job Analysis & Matching
-- **JavaScript** - Data Processing
-- **Google Sheets** - Job Tracking
-- **Telegram Bot API** - Notifications
-
----
-
-## 📂 Project Structure
-
-```text
-AI-Job-Match-Tracker-Automation
-│
-├── README.md
-│
-├── screenshots
-│   ├── workflow-architecture.png
-│   ├── workflow-execution-success.png
-│   ├── google-sheets-job-tracker.png
-│   └── telegram-job-alert.png
-│
-└── workflow
-    └── AI-Job-Match-Tracker-Automation.json
-```
+| Technology | Purpose |
+|---|---|
+| n8n | Workflow Automation |
+| JSearch API | Job Data Collection |
+| Google Gemini AI | Job Analysis & Matching |
+| JavaScript | Data Processing |
+| Google Sheets | Job Tracking Database |
+| Telegram Bot API | Real-time Notifications |
 
 ---
 
-## ⚙️ Workflow
+# 🔄 Workflow
 
 ```
 Schedule Trigger
@@ -67,11 +52,9 @@ Job Data Processing
         ↓
 Google Gemini AI Analysis
         ↓
-JSON Parsing
+JSON Data Processing
         ↓
-Merge Job Data + AI Results
-        ↓
-Match Score Filter
+Match Score Filtering
         ↓
 Google Sheets Tracker
         ↓
@@ -80,12 +63,12 @@ Telegram Notification
 
 ---
 
-## 📊 AI Job Analysis
+# 🤖 AI Job Analysis
 
-For every job opportunity, the AI evaluates:
+For every job opportunity, Gemini AI evaluates:
 
-- Match Score
-- Why the job matches
+- Job compatibility score
+- Matching skills
 - Missing skills
 - Application recommendation
 - Resume keywords to highlight
@@ -93,64 +76,128 @@ For every job opportunity, the AI evaluates:
 Example:
 
 ```
-Match Score: 92/100
+Job Role:
+Junior Data Analyst
 
-Why Matches:
-Strong alignment with Python, SQL, Power BI and Excel requirements.
+Match Score:
+92/100
+
+Matched Skills:
+Python, SQL, Excel, Power BI
 
 Missing Skills:
 Tableau
+
+Recommendation:
+Strong Match - Apply
 ```
 
 ---
 
-## 📸 Screenshots
+# 🏗️ System Architecture
 
-### Workflow Architecture
+```
+Data Source
+     ↓
+JSearch API
 
-![Workflow Architecture](screenshots/workflow-architecture.png)
+Automation Layer
+     ↓
+n8n Workflow
 
-### Successful Execution
+AI Intelligence
+     ↓
+Google Gemini AI
 
-![Workflow Execution](screenshots/workflow-execution-success.png)
+Storage
+     ↓
+Google Sheets
 
-### Google Sheets Job Tracker
-
-![Google Sheets Tracker](screenshots/google-sheets-job-tracker.png)
-
-### Telegram Job Alert
-
-![Telegram Alert](screenshots/telegram-job-alert.png)
-
----
-
-## 🎯 Use Case
-
-This project helps job seekers:
-
-- Discover relevant opportunities faster
-- Focus on high-match roles
-- Reduce manual job searching
-- Maintain an organized job tracking system
+Notification
+     ↓
+Telegram Bot
+```
 
 ---
 
-## 🔮 Future Improvements
+# 📂 Project Structure
+
+```
+AI-Job-Match-Tracker-Automation
+│
+├── README.md
+│
+├── workflow
+│   └── AI-Job-Match-Tracker-Automation.json
+│
+└── screenshots
+    ├── workflow-architecture.png
+    ├── workflow-execution-success.png
+    ├── google-sheets-job-tracker.png
+    └── telegram-job-alert.png
+```
+
+---
+
+# ⚙️ Setup Instructions
+
+1. Import the n8n workflow JSON file.
+2. Configure required credentials:
+   - JSearch API
+   - Google Gemini API
+   - Google Sheets
+   - Telegram Bot
+3. Activate the workflow.
+4. Run the scheduled automation.
+
+---
+
+# 📸 Screenshots
+
+## Workflow Architecture
+
+![Workflow](screenshots/workflow-architecture.png)
+
+## Workflow Execution
+
+![Execution](screenshots/workflow-execution-success.png)
+
+## Google Sheets Tracker
+
+![Tracker](screenshots/google-sheets-job-tracker.png)
+
+## Telegram Alert
+
+![Telegram](screenshots/telegram-job-alert.png)
+
+---
+
+# 🎯 Use Cases
+
+- Automated job discovery
+- Career opportunity tracking
+- AI-based job filtering
+- Resume optimization support
+- Recruitment workflow assistance
+
+---
+
+# 🔮 Future Improvements
 
 - Resume-based job matching
 - Automatic application tracking
-- Weekly email job reports
-- LinkedIn job integration
+- Personalized application messages
 - Job analytics dashboard
+- LinkedIn job integration
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Vineet Shukla**
 
-GitHub:  
+GitHub:
 https://github.com/vineetanalytics
 
-LinkedIn:  
+LinkedIn:
 https://www.linkedin.com/in/vineetshukla1206/
